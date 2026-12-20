@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dafa Home: an advanced front-end store with login, wishlist, coupons and checkout.">
+  <title>Dafa Home | Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#/" class="logo">Dafa<span>Home</span></a>
+      <nav class="nav">
+        <a href="#/">Shop</a>
+        <a href="#/wishlist" aria-label="Wishlist">&#9825; <span id="wishCount">0</span></a>
+        <a href="#/cart" aria-label="Cart">&#128722; <span id="cartCount">0</span></a>
+      </nav>
+      <div class="auth" id="authArea"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Shop -->
+    <section class="view" id="view-home">
+      <h1 class="title">Warm things for your home</h1>
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: Default</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="status" id="status"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Wishlist -->
+    <section class="view" id="view-wishlist" hidden>
+      <h1 class="title">My Wishlist</h1>
+      <div class="status" id="wishEmpty">Your wishlist is empty. Tap the heart on any product to save it.<br><a href="#/" class="btn">Browse Products</a></div>
+      <div class="grid" id="wishGrid"></div>
+    </section>
+
+    <!-- Cart -->
+    <section class="view" id="view-cart" hidden>
+      <h1 class="title">Shopping Cart</h1>
+      <div class="status" id="cartEmpty">Your cart is empty.<br><a href="#/" class="btn">Start Shopping</a></div>
+      <div class="cart-layout" id="cartContent">
+        <ul class="cart-list" id="cartItems"></ul>
+        <aside class="summary">
+          <h2>Summary</h2>
+          <form id="couponForm" class="coupon">
+            <input type="text" id="couponInput" placeholder="Coupon code (try DAFA10)" aria-label="Coupon code">
+            <button class="btn btn--sm" type="submit">Apply</button>
+          </form>
+          <div id="cartTotals"></div>
+          <a href="#/checkout" class="btn btn--block">Go to Checkout</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="view" id="view-checkout" hidden>
+      <h1 class="title">Checkout</h1>
+      <div class="cart-layout" id="checkoutLayout">
+        <form id="checkoutForm" class="form-card" novalidate>
+          <div class="field"><label for="c-name">Full name</label><input type="text" id="c-name" name="name"><small class="error" data-for="name"></small></div>
+          <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email"><small class="error" data-for="email"></small></div>
+          <div class="field"><label for="c-phone">Phone</label><input type="tel" id="c-phone" name="phone"><small class="error" data-for="phone"></small></div>
+          <div class="field"><label for="c-address">Delivery address</label><textarea id="c-address" name="address" rows="3"></textarea><small class="error" data-for="address"></small></div>
+          <fieldset class="pay">
+            <legend>Payment method (demo only, no real payment)</legend>
+            <label><input type="radio" name="payment" value="cod" checked> Cash on delivery</label>
+            <label><input type="radio" name="payment" value="card"> Credit card (demo)</label>
+            <label><input type="radio" name="payment" value="paypal"> PayPal (demo)</label>
+          </fieldset>
+          <button class="btn btn--block" type="submit">Confirm Order</button>
+        </form>
+        <aside class="summary" id="orderSummary"></aside>
+      </div>
+      <div class="status success" id="orderSuccess" hidden>
+        <h2>Thank you! Your order was placed.</h2>
+        <p>Order number: <strong id="orderNumber"></strong></p>
+        <a href="#/" class="btn">Continue Shopping</a>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section class="view" id="view-login" hidden>
+      <form id="loginForm" class="form-card narrow" novalidate>
+        <h1>Login</h1>
+        <div class="field"><label for="l-email">Email</label><input type="email" id="l-email" name="email"><small class="error" data-for="email"></small></div>
+        <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" name="password"><small class="error" data-for="password"></small></div>
+        <button class="btn btn--block" type="submit">Login</button>
+        <p class="switch">No account? <a href="#/register">Register</a></p>
+      </form>
+    </section>
+
+    <!-- Register -->
+    <section class="view" id="view-register" hidden>
+      <form id="registerForm" class="form-card narrow" novalidate>
+        <h1>Create Account</h1>
+        <div class="field"><label for="r-name">Name</label><input type="text" id="r-name" name="name"><small class="error" data-for="name"></small></div>
+        <div class="field"><label for="r-email">Email</label><input type="email" id="r-email" name="email"><small class="error" data-for="email"></small></div>
+        <div class="field"><label for="r-pass">Password</label><input type="password" id="r-pass" name="password"><small class="error" data-for="password"></small></div>
+        <div class="field"><label for="r-confirm">Confirm password</label><input type="password" id="r-confirm" name="confirm"><small class="error" data-for="confirm"></small></div>
+        <button class="btn btn--block" type="submit">Register</button>
+        <p class="switch">Already have an account? <a href="#/login">Login</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026 Dafa Home. Demo store, no real payments.</footer>
+  <dialog id="productDialog"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
